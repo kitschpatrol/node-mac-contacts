@@ -14,7 +14,7 @@
     "rebuild:dev": "node-gyp rebuild --debug",
     "test": "node --test test/*",
     "test:readonly": "TEST_READONLY=true node --test test/*",
-    "postinstall": "node-gyp build",
+    "install": "node-gyp rebuild",
     "prepare": "husky"
   },
   "engines": {
@@ -43,13 +43,13 @@
     "husky": "^9.1.7",
     "is-ci": "^3.0.1",
     "lint-staged": "^15.5.2",
-    "node-gyp": "^10.3.0",
     "prettier": "^3.6.2",
     "shx": "^0.4.0"
   },
   "dependencies": {
     "bindings": "^1.5.0",
-    "node-addon-api": "^8.5.0"
+    "node-addon-api": "^8.5.0",
+    "node-gyp": "^13.2.0"
   },
   "lint-staged": {
     "*.js": [
