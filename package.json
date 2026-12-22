@@ -10,7 +10,7 @@
     "build:dev": "node-gyp build --debug",
     "clean": "node-gyp clean",
     "lint": "prettier --check '**/*.js'",
-    "format": "clang-format -i contacts.mm && prettier --write '**/*.js'",
+    "format": "clang-format -i contacts.mm && prettier --write '**/*.js' && mdat",
     "rebuild": "node-gyp rebuild",
     "rebuild:dev": "node-gyp rebuild --debug",
     "test": "node --test test/*",
@@ -44,6 +44,7 @@
     "husky": "^9.1.7",
     "is-ci": "^4.1.0",
     "lint-staged": "^17.7.1",
+    "mdat": "^3.8.0",
     "prettier": "^3.10.3",
     "shx": "^0.4.0"
   },
