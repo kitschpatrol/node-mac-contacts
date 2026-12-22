@@ -17,6 +17,13 @@ const isCI = require('is-ci')
 const ifit = (condition) => (condition ? it : it.skip)
 const ifdescribe = (condition) => (condition ? describe : describe.skip)
 
+it('exposes the CommonJS API as named ES module exports', async () => {
+  const named = await import('../index.js')
+  for (const [name, value] of Object.entries(require('../index'))) {
+    assert.strictEqual(named[name], value, name)
+  }
+})
+
 describe('node-mac-contacts', () => {
   beforeEach(async () => {
     if (!isCI) {

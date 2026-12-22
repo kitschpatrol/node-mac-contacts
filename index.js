@@ -1,4 +1,5 @@
 const contacts = require('bindings')('contacts.node')
+const { getAuthStatus, requestAccess } = contacts
 
 const { EventEmitter } = require('events')
 
@@ -132,8 +133,8 @@ function deleteContact(contact) {
 
 module.exports = {
   listener,
-  requestAccess: contacts.requestAccess,
-  getAuthStatus: contacts.getAuthStatus,
+  requestAccess,
+  getAuthStatus,
   getAllContacts,
   getContactsByName,
   addNewContact,

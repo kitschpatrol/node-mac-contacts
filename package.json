@@ -3,6 +3,7 @@
   "version": "1.7.3",
   "description": "A native module that allows you to access and manipulate macOS contacts",
   "main": "index.js",
+  "types": "index.d.ts",
   "scripts": {
     "clean-deep": "shx rm -f pnpm-lock.yaml && git clean -fdX",
     "build": "node-gyp build",
@@ -47,6 +48,7 @@
     "shx": "^0.4.0"
   },
   "dependencies": {
+    "@types/node": "^22.20.8",
     "bindings": "^1.5.0",
     "node-addon-api": "^8.9.2",
     "node-gyp": "^13.2.0"
