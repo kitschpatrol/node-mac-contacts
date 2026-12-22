@@ -1,0 +1,36 @@
+name: Fork Tender
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Check for upstream changes without invoking Claude or publishing
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 6 * * 1'
+
+concurrency:
+  group: fork-tender
+
+jobs:
+  tend:
+    if: github.repository == 'kitschpatrol/node-mac-contacts' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: kitschpatrol/github-action-fork-tender@aeb7744fb207e079b478370bd3db92ad438e4bc6 # v1.1.2
+        with:
+          dry-run: ${{ inputs.dry-run || false }}
+          claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          anthropic-api-key: ${{ secrets.ANTHROPIC_API_KEY }}

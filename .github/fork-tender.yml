@@ -1,0 +1,7 @@
+guidance: |
+  Keep pnpm-lock.yaml as the only lockfile and retain the fork's newer
+  dependency versions when upstream updates older versions. Preserve the
+  node-gyp rebuild install script so the native addon builds on installation.
+  Port upstream tests to node:test and preserve the CI and TEST_READONLY
+  checks that prevent writes to macOS Contacts. The macOS pull request
+  workflows handle native builds and tests.
