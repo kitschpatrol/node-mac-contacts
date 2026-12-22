@@ -41,14 +41,14 @@
   "devDependencies": {
     "clang-format": "^1.8.0",
     "husky": "^9.1.7",
-    "is-ci": "^3.0.1",
-    "lint-staged": "^15.5.2",
-    "prettier": "^3.6.2",
+    "is-ci": "^4.1.0",
+    "lint-staged": "^17.7.1",
+    "prettier": "^3.10.3",
     "shx": "^0.4.0"
   },
   "dependencies": {
     "bindings": "^1.5.0",
-    "node-addon-api": "^8.5.0",
+    "node-addon-api": "^8.9.2",
     "node-gyp": "^13.2.0"
   },
   "lint-staged": {
@@ -62,5 +62,5 @@
   "os": [
     "darwin"
   ],
-  "packageManager": "pnpm@12.16.1"
+  "packageManager": "pnpm@12.30.1"
 }
